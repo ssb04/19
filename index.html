@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>19. Ayımız | Açtığında...</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdf8f5;
+      --card: #fffaf7;
+      --envelope-body: #f5e6df;
+      --envelope-flap: #ebd3c8;
+      --envelope-border: #e2c2b3;
+      --accent: #9f1239;
+      --accent-soft: #ffe4e6;
+      --seal: #b45309;
+      --text-main: #291d1e;
+      --text-muted: #6e585a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #fff1f2 0%, var(--bg) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 2rem 1.1rem 3.5rem;
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.4rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    h1 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(1.75rem, 5vw, 2.4rem);
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Zarf Izgarası */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .envelope-card {
+      position: relative;
+      background: var(--envelope-body);
+      border: 1px solid var(--envelope-border);
+      border-radius: 16px;
+      height: 185px;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: 0 10px 25px -10px rgba(159, 18, 57, 0.14);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.25rem;
+      text-align: center;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .envelope-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 30px -12px rgba(159, 18, 57, 0.24);
+    }
+
+    /* Zarf Üst Kapağı */
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 105px;
+      background: var(--envelope-flap);
+      clip-path: polygon(0 0, 50% 82%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 2;
+      border-top: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .envelope-card.is-opening .flap {
+      transform: rotateX(180deg);
+    }
+
+    /* Balmumu Mühür */
+    .seal {
+      position: absolute;
+      top: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #d97706, var(--seal));
+      color: #fffbeb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 10px rgba(120, 53, 15, 0.35);
+      z-index: 3;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .envelope-card.is-opening .seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.7);
+    }
+
+    .envelope-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: var(--text-main);
+      position: relative;
+      z-index: 1;
+    }
+
+    .envelope-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .opened-tag {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.75);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      z-index: 4;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .envelope-card.is-read .opened-tag {
+      opacity: 1;
+    }
+
+    /* Mektup Penceresi (Modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 18, 20, 0.58);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 50;
+    }
+
+    .modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-paper {
+      background: var(--card);
+      border: 1px solid var(--envelope-border);
+      border-radius: 18px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 84vh;
+      overflow-y: auto;
+      padding: 2rem 1.65rem;
+      position: relative;
+      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.3);
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.active .letter-paper {
+      transform: translateY(0) scale(1);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--envelope-border);
+      background: #fff;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .letter-tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.4rem;
+    }
+
+    .letter-heading {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 1.45rem;
+      margin-bottom: 1.1rem;
+      color: var(--text-main);
+    }
+
+    .letter-body {
+      font-size: 0.98rem;
+      color: #3b2b2d;
+      white-space: pre-line;
+      margin-bottom: 1.5rem;
+    }
+
+    .letter-sign {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      text-align: right;
+      color: var(--accent);
+      font-size: 1.02rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">13 Mayıs 2025 – 13 Aralık 2026</div>
+      <h1>19. Ayımız Kutlu Olsun</h1>
+      <p class="subtitle">Şu an yan yana olamasak da ihtiyaç duyduğun her anda açman için buraya küçük notlar bıraktım.</p>
+    </header>
+
+    <main class="grid" id="envelopeGrid"></main>
+
+    <footer>
+      19 ay boyunca hayatıma kattığın her güzel an için teşekkür ederim.
+    </footer>
+  </div>
+
+  <!-- Mektup Okuma Alanı -->
+  <div class="modal-backdrop" id="letterModal" role="dialog" aria-modal="true">
+    <article class="letter-paper">
+      <button class="close-btn" id="closeModal" aria-label="Kapat">&times;</button>
+      <div class="letter-tag" id="modalTag"></div>
+      <h2 class="letter-heading" id="modalTitle"></h2>
+      <div class="letter-body" id="modalBody"></div>
+      <div class="letter-sign" id="modalSign"></div>
+    </article>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KİŞİSELLEŞTİRME ALANI: Aşağıdaki başlıkları, notları ve imzayı düzenle.
+    // =========================================================================
+    const ZARFLAR = [
+      {
+        id: "zarf-1",
+        etiket: "İlk Açacağın Zarf",
+        baslik: "19. Ayımıza Girerken Aç",
+        ikon: "♥",
+        metin: `13 Mayıs 2025'ten bugüne tam 19 ay geçti. Aramızda kilometreler olsa da sesini duyduğum, mesajını gördüğüm her an mesafe anlamını yitiriyor.\n\nBugün yanında olup elini tutmayı çok isterdim ama bu küçük zarflar ben yanına gelene kadar sana eşlik etsin istedim. İyi ki hayatımdasın, iyi ki biz olmuşuz.`,
+        imza: "Seni çok seven sevgilin"
+      },
+      {
+        id: "zarf-2",
+        etiket: "Özlem Ağır Bastığında",
+        baslik: "Beni Çok Özlediğinde Aç",
+        ikon: "💌",
+        metin: `Şu an bu zarfı açtıysan bil ki ben de muhtemelen aynı anda seni düşünüyorum. Uzak mesafenin en zor yanı sıradan bir günde bile yan yana oturamamak.\n\nGözlerini kapatıp en son birlikte güldüğümüz anı hatırla; kavuşacağımız gün her geçen saat biraz daha yaklaşıyor. İstediğin an ara, sesini duymak bana da iyi gelir.`,
+        imza: "Her an aklında olan kişi"
+      },
+      {
+        id: "zarf-3",
+        etiket: "Zor Bir Gün Olduğunda",
+        baslik: "Günün Yorucu Geçtiğinde Aç",
+        ikon: "☕",
+        metin: `Bugün seni yoran, canını sıkan her ne olduysa derin bir nefes al ve omuzlarındaki yükü biraz bırak. Her şeyi tek başına kusursuz halletmek zorunda değilsin.\n\nSenin ne kadar güçlü ve azimli olduğunu en yakından ben biliyorum. Dinlen, kendine bir kahve ya da çay koy ve unutma: günün sonunda sırtını yaslayabileceğin bir yer hep var.`,
+        imza: "Her zaman senin tarafında"
+      },
+      {
+        id: "zarf-4",
+        etiket: "Gece Geç Saatlerde",
+        baslik: "Gece Uyku Tutmadığında Aç",
+        ikon: "🌙",
+        metin: `Herkes uyumuşken zihninde düşünceler dönüp duruyorsa yalnız değilsin. Aynı gökyüzünün altında, aynı aya bakarken ben de senin huzurla uyumanı diliyorum.\n\nTelefonu bir kenara bırak, yastığına başını koy ve bir sonraki buluşmamızda yapacağımız güzel şeyleri hayal et. İyi geceler sevgilim.`,
+        imza: "Rüyalarında buluşmak üzere"
+      },
+      {
+        id: "zarf-5",
+        etiket: "Küçük Bir Hatırlatma",
+        baslik: "Gülümsemeye İhtiyacın Olduğunda Aç",
+        ikon: "✨",
+        metin: `Sadece şunu bilmeni istedim: senin gülüşün benim en sevdiğim manzara. En sıradan günümü bile tek bir mesajınla güzelleştirebiliyorsun.\n\nŞu an yüzünde küçücük bir tebessüm bile oluştuysa bu zarf görevini tamamlamış demektir.`,
+        imza: "Gülüşüne hayran biri"
+      },
+      {
+        id: "zarf-6",
+        etiket: "Gelecek Planımız",
+        baslik: "Bir Sonraki Buluşmamızı Merak Ettiğinde Aç",
+        ikon: "📍",
+        metin: `Yan yana geldiğimiz ilk gün bu 19 ayın ve beklediğimiz her günün acısını fazlasıyla çıkaracağız. Birlikte kahve içip uzun uzun yürüyeceğimiz, saatlere bakmadan sohbet edeceğimiz o gün çok yakın.\n\nO güne kadar kendine çok iyi bak; kavuştuğumuzda ilk iş sana sımsıkı sarılacağım.`,
+        imza: "Kavuşacağımız günü sayan sevgilin"
+      }
+    ];
+
+    const grid = document.getElementById("envelopeGrid");
+    const modal = document.getElementById("letterModal");
+    const closeBtn = document.getElementById("closeModal");
+    const modalTag = document.getElementById("modalTag");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const modalSign = document.getElementById("modalSign");
+
+    // Daha önce açılan zarfları tarayıcı hafızasından oku
+    const okunanlar = new Set(JSON.parse(localStorage.getItem("acilan_zarflar_19") || "[]"));
+
+    function zarflariOlustur() {
+      grid.innerHTML = "";
+      ZARFLAR.forEach((zarf) => {
+        const card = document.createElement("div");
+        card.className = "envelope-card" + (okunanlar.has(zarf.id) ? " is-read" : "");
+        card.innerHTML = `
+          <span class="opened-tag">Okundu ✓</span>
+          <div class="flap"></div>
+          <div class="seal">${zarf.ikon}</div>
+          <div class="envelope-title">${zarf.baslik}</div>
+          <div class="envelope-hint">Açmak için dokun</div>
+        `;
+
+        card.addEventListener("click", () => {
+          card.classList.add("is-opening");
+          setTimeout(() => {
+            modalTag.textContent = zarf.etiket;
+            modalTitle.textContent = zarf.baslik;
+            modalBody.textContent = zarf.metin;
+            modalSign.textContent = zarf.imza;
+            modal.classList.add("active");
+
+            okunanlar.add(zarf.id);
+            localStorage.setItem("acilan_zarflar_19", JSON.stringify([...okunanlar]));
+            card.classList.add("is-read");
+            card.classList.remove("is-opening");
+          }, 420);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function modaliKapat() {
+      modal.classList.remove("active");
+    }
+
+    closeBtn.addEventListener("click", modaliKapat);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modaliKapat();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") modaliKapat();
+    });
+
+    zarflariOlustur();
+  </script>
+</body>
+</html>
