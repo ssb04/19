@@ -2,346 +2,588 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>19. Ayımız | Açtığında...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>19 Yıldız, Tek Gökyüzü | 19. Ayımız</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fdf8f5;
-      --card: #fffaf7;
-      --envelope-body: #f5e6df;
-      --envelope-flap: #ebd3c8;
-      --envelope-border: #e2c2b3;
-      --accent: #9f1239;
-      --accent-soft: #ffe4e6;
-      --seal: #b45309;
-      --text-main: #291d1e;
-      --text-muted: #6e585a;
+      --bg-deep: #060812;
+      --bg-nebula: #10162f;
+      --glass: rgba(255, 255, 255, 0.045);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --gold: #fbbf24;
+      --rose: #fb7185;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-    }
-
-    body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top, #fff1f2 0%, var(--bg) 55%);
-      color: var(--text-main);
-      min-height: 100vh;
-      padding: 2rem 1.1rem 3.5rem;
-      line-height: 1.65;
-    }
-
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 2.4rem;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      margin-bottom: 0.85rem;
-    }
-
-    h1 {
-      font-family: 'Lora', Georgia, serif;
-      font-size: clamp(1.75rem, 5vw, 2.4rem);
-      font-weight: 600;
-      color: var(--text-main);
-      margin-bottom: 0.5rem;
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-      max-width: 480px;
-      margin: 0 auto;
-    }
-
-    /* Zarf Izgarası */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.35rem;
-    }
-
-    .envelope-card {
-      position: relative;
-      background: var(--envelope-body);
-      border: 1px solid var(--envelope-border);
-      border-radius: 16px;
-      height: 185px;
-      cursor: pointer;
-      overflow: hidden;
-      box-shadow: 0 10px 25px -10px rgba(159, 18, 57, 0.14);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 1.25rem;
-      text-align: center;
-      user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .envelope-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 30px -12px rgba(159, 18, 57, 0.24);
-    }
-
-    /* Zarf Üst Kapağı */
-    .flap {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 105px;
-      background: var(--envelope-flap);
-      clip-path: polygon(0 0, 50% 82%, 100% 0);
-      transform-origin: top center;
-      transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 2;
-      border-top: 1px solid rgba(255, 255, 255, 0.5);
-    }
-
-    .envelope-card.is-opening .flap {
-      transform: rotateX(180deg);
-    }
-
-    /* Balmumu Mühür */
-    .seal {
-      position: absolute;
-      top: 58px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #d97706, var(--seal));
-      color: #fffbeb;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.05rem;
-      box-shadow: 0 4px 10px rgba(120, 53, 15, 0.35);
-      z-index: 3;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .envelope-card.is-opening .seal {
-      opacity: 0;
-      transform: translateX(-50%) scale(0.7);
-    }
-
-    .envelope-title {
-      font-family: 'Lora', Georgia, serif;
-      font-size: 1.06rem;
-      font-weight: 600;
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 50% 15%, var(--bg-nebula) 0%, var(--bg-deep) 68%);
       color: var(--text-main);
-      position: relative;
-      z-index: 1;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
     }
 
-    .envelope-hint {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 0.25rem;
-      position: relative;
-      z-index: 1;
-    }
-
-    .opened-tag {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(255, 255, 255, 0.75);
-      padding: 0.15rem 0.55rem;
-      border-radius: 999px;
-      z-index: 4;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .envelope-card.is-read .opened-tag {
-      opacity: 1;
-    }
-
-    /* Mektup Penceresi (Modal) */
-    .modal-backdrop {
+    /* Arka Plan Tam Ekran Yıldız Kanvası */
+    #skyCanvas {
       position: fixed;
       inset: 0;
-      background: rgba(28, 18, 20, 0.58);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.1rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-      z-index: 50;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      touch-action: manipulation;
     }
 
-    .modal-backdrop.active {
-      opacity: 1;
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 1.5rem 1.1rem 3.5rem;
+      pointer-events: none;
+    }
+
+    .interactive {
       pointer-events: auto;
     }
 
-    .letter-paper {
-      background: var(--card);
-      border: 1px solid var(--envelope-border);
+    /* Üst Başlık ve Canlı Sayaç */
+    header {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.32);
+      color: #fecdd3;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.95rem, 6vw, 2.55rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, #fff 30%, #fde68a 70%, #fda4af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.35rem;
+    }
+
+    .lead {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 410px;
+      margin: 0 auto 1.1rem;
+    }
+
+    /* Canlı Zaman Bandı */
+    .timer-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 0.7rem 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .timer-box span {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-box small {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Takımyıldızı Etkileşim Alanı (Kanvasın Göründüğü Boşluk) */
+    .constellation-stage {
+      height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .star-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: rgba(6, 8, 18, 0.72);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .progress-label {
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      font-weight: 500;
+    }
+
+    .next-star-btn {
+      background: linear-gradient(135deg, var(--rose), #e11d48);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.38rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .next-star-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Seçili Yıldız Not Kartı */
+    .note-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(14px);
       border-radius: 18px;
-      max-width: 540px;
-      width: 100%;
-      max-height: 84vh;
-      overflow-y: auto;
-      padding: 2rem 1.65rem;
+      padding: 1.2rem 1.25rem;
+      margin-bottom: 1.1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .note-card.highlight {
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .note-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+    }
+
+    .note-month {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .note-nav {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .nav-mini {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .note-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.32rem;
+      color: #fff;
+      margin-bottom: 0.35rem;
+    }
+
+    .note-text {
+      font-size: 0.91rem;
+      color: #cbd5e1;
+    }
+
+    /* Mesafeyi Kapat Bölümü */
+    .bridge-card {
+      background: linear-gradient(160deg, rgba(251, 113, 133, 0.09), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(251, 113, 133, 0.25);
+      backdrop-filter: blur(14px);
+      border-radius: 18px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .bridge-cities {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 0.65rem;
+    }
+
+    .city-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--rose);
+      box-shadow: 0 0 10px var(--rose);
+    }
+
+    .dot.gold {
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .slider-wrap {
       position: relative;
-      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.3);
-      transform: translateY(18px) scale(0.97);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      margin: 0.6rem 0 0.5rem;
     }
 
-    .modal-backdrop.active .letter-paper {
-      transform: translateY(0) scale(1);
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+      cursor: pointer;
     }
 
-    .close-btn {
-      position: absolute;
-      top: 14px;
-      right: 14px;
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--envelope-border);
-      background: #fff;
+      background: radial-gradient(circle at 35% 35%, #fda4af, #e11d48);
+      border: 2px solid #fff;
+      box-shadow: 0 0 18px rgba(251, 113, 133, 0.85);
+      cursor: grab;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fda4af, #e11d48);
+      border: 2px solid #fff;
+      box-shadow: 0 0 18px rgba(251, 113, 133, 0.85);
+      cursor: grab;
+    }
+
+    .bridge-hint {
+      font-size: 0.79rem;
       color: var(--text-muted);
-      font-size: 1.2rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .letter-tag {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.4rem;
+    /* Kilit Açılınca Çıkan Final Mektubu */
+    .final-letter {
+      display: none;
+      margin-top: 1.1rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: left;
+      animation: fadeUp 0.55s ease forwards;
     }
 
-    .letter-heading {
-      font-family: 'Lora', Georgia, serif;
+    .final-letter.unlocked {
+      display: block;
+    }
+
+    .final-letter h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 1.45rem;
-      margin-bottom: 1.1rem;
-      color: var(--text-main);
+      color: var(--gold);
+      margin-bottom: 0.5rem;
     }
 
-    .letter-body {
-      font-size: 0.98rem;
-      color: #3b2b2d;
+    .final-letter p {
+      font-size: 0.93rem;
+      color: #f1f5f9;
       white-space: pre-line;
-      margin-bottom: 1.5rem;
+      margin-bottom: 0.85rem;
     }
 
-    .letter-sign {
-      font-family: 'Lora', Georgia, serif;
+    .signature {
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
+      font-size: 1.12rem;
+      color: #fda4af;
       text-align: right;
-      color: var(--accent);
-      font-size: 1.02rem;
     }
 
-    footer {
-      text-align: center;
-      margin-top: 2.5rem;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="badge">13 Mayıs 2025 – 13 Aralık 2026</div>
-      <h1>19. Ayımız Kutlu Olsun</h1>
-      <p class="subtitle">Şu an yan yana olamasak da ihtiyaç duyduğun her anda açman için buraya küçük notlar bıraktım.</p>
+  <canvas id="skyCanvas"></canvas>
+
+  <div class="wrapper">
+    <header class="interactive">
+      <div class="pill">13 Mayıs 2025 — 13 Aralık 2026</div>
+      <h1>19 Ayın 19 Yıldızı</h1>
+      <p class="lead">Aynı gökyüzünün altında geçen 19 ayımız için yıldızlara dokun; her biri ikimizden bir iz taşıyor.</p>
+
+      <div class="timer-bar" aria-label="İlişki süresi sayacı">
+        <div class="timer-box"><span id="tDays">579</span><small>Gün</small></div>
+        <div class="timer-box"><span id="tHours">00</span><small>Saat</small></div>
+        <div class="timer-box"><span id="tMins">00</span><small>Dakika</small></div>
+        <div class="timer-box"><span id="tSecs">00</span><small>Saniye</small></div>
+      </div>
     </header>
 
-    <main class="grid" id="envelopeGrid"></main>
+    <!-- Kanvastaki Kalp Takımyıldızı Alanı -->
+    <div class="constellation-stage">
+      <div class="star-controls interactive">
+        <span class="progress-label" id="starCounter">1 / 19 Yıldız Aydınlandı</span>
+        <button class="next-star-btn" id="nextStarBtn">Sonraki Yıldızı Yak ✨</button>
+      </div>
+    </div>
 
-    <footer>
-      19 ay boyunca hayatıma kattığın her güzel an için teşekkür ederim.
-    </footer>
-  </div>
+    <!-- Seçili Yıldızın Anı/Mesaj Kartı -->
+    <section class="note-card interactive" id="noteCard">
+      <div class="note-header">
+        <span class="note-month" id="noteMonth">1. Ay • 13 Haziran 2025</span>
+        <div class="note-nav">
+          <button class="nav-mini" id="prevNote" aria-label="Önceki">&lsaquo;</button>
+          <button class="nav-mini" id="nextNote" aria-label="Sonraki">&rsaquo;</button>
+        </div>
+      </div>
+      <h2 class="note-title" id="noteTitle"></h2>
+      <p class="note-text" id="noteText"></p>
+    </section>
 
-  <!-- Mektup Okuma Alanı -->
-  <div class="modal-backdrop" id="letterModal" role="dialog" aria-modal="true">
-    <article class="letter-paper">
-      <button class="close-btn" id="closeModal" aria-label="Kapat">&times;</button>
-      <div class="letter-tag" id="modalTag"></div>
-      <h2 class="letter-heading" id="modalTitle"></h2>
-      <div class="letter-body" id="modalBody"></div>
-      <div class="letter-sign" id="modalSign"></div>
-    </article>
+    <!-- Mesafeyi Kapat Kaydırıcısı -->
+    <section class="bridge-card interactive">
+      <div class="bridge-cities">
+        <span class="city-tag"><i class="dot"></i> <span id="cityLeft">Senin Şehrin</span></span>
+        <span class="city-tag"><span id="cityRight">Benim Şehrim</span> <i class="dot gold"></i></span>
+      </div>
+      <div class="slider-wrap">
+        <input type="range" id="distanceSlider" min="0" max="100" value="0" aria-label="Mesafeyi kapat" />
+      </div>
+      <p class="bridge-hint" id="bridgeHint">Kalbi sağa kaydırıp aramızdaki mesafeyi sıfırla →</p>
+
+      <div class="final-letter" id="finalLetter">
+        <h3 id="finalTitle"></h3>
+        <p id="finalBody"></p>
+        <div class="signature" id="finalSign"></div>
+      </div>
+    </section>
   </div>
 
   <script>
     // =========================================================================
-    // KİŞİSELLEŞTİRME ALANI: Aşağıdaki başlıkları, notları ve imzayı düzenle.
+    // KİŞİSELLEŞTİRME ALANI (Şehir isimlerini, notları ve final mektubunu düzenle)
     // =========================================================================
-    const ZARFLAR = [
-      {
-        id: "zarf-1",
-        etiket: "İlk Açacağın Zarf",
-        baslik: "19. Ayımıza Girerken Aç",
-        ikon: "♥",
-        metin: `13 Mayıs 2025'ten bugüne tam 19 ay geçti. Aramızda kilometreler olsa da sesini duyduğum, mesajını gördüğüm her an mesafe anlamını yitiriyor.\n\nBugün yanında olup elini tutmayı çok isterdim ama bu küçük zarflar ben yanına gelene kadar sana eşlik etsin istedim. İyi ki hayatımdasın, iyi ki biz olmuşuz.`,
-        imza: "Seni çok seven sevgilin"
-      },
-      {
-        id: "zarf-2",
-        etiket: "Özlem Ağır Bastığında",
-        baslik: "Beni Çok Özlediğinde Aç",
-        ikon: "💌",
-        metin: `Şu an bu zarfı açtıysan bil ki ben de muhtemelen aynı anda seni düşünüyorum. Uzak mesafenin en zor yanı sıradan bir günde bile yan yana oturamamak.\n\nGözlerini kapatıp en son birlikte güldüğümüz anı hatırla; kavuşacağımız gün her geçen saat biraz daha yaklaşıyor. İstediğin an ara, sesini duymak bana da iyi gelir.`,
-        imza: "Her an aklında olan kişi"
-      },
-      {
-        id: "zarf-3",
-        etiket: "Zor Bir Gün Olduğunda",
-        baslik: "Günün Yorucu Geçtiğinde Aç",
-        ikon: "☕",
-        metin: `Bugün seni yoran, canını sıkan her ne olduysa derin bir nefes al ve omuzlarındaki yükü biraz bırak. Her şeyi tek başına kusursuz halletmek zorunda değilsin.\n\nSenin ne kadar güçlü ve azimli olduğunu en yakından ben biliyorum. Dinlen, kendine bir kahve ya da çay koy ve unutma: günün sonunda sırtını yaslayabileceğin bir yer hep var.`,
-        imza: "Her zaman senin tarafında"
-      },
-      {
-        id: "zarf-4",
-        etiket: "Gece Geç Saatlerde",
-        baslik: "Gece Uyku Tutmadığında Aç",
-        ikon: "🌙",
-        metin: `Herkes uyumuşken zihninde düşünceler dönüp duruyorsa yalnız değilsin. Aynı gökyüzünün altında, aynı aya bakarken ben de senin huzurla uyumanı diliyorum.\n\nTelefonu bir kenara bırak, yastığına başını koy ve bir sonraki buluşmamızda yapacağımız güzel şeyleri hayal et. İyi geceler sevgilim.`,
+    const AYARLAR = {
+      baslangicTarihi: "2025-05-13T00:00:00",
+      sehir1: "Senin Şehrin",
+      sehir2: "Benim Şehrim",
+      finalBaslik: "19. Ayımız Kutlu Olsun Sevgilim",
+      finalMektup: `Aramızda kilometreler olsa da başımızı kaldırıp baktığımız gökyüzü hep aynı. 13 Mayıs 2025'ten bugüne geçen 19 ayda bana kattığın her gülüş, her sabır ve her güzel an için sana minnettarım.\n\nBu ekranın ucundan elini tutamasam da kalbim her an senin yanında. Kavuşacağımız ilk gün bu bekleyişin her saniyesini telafi edeceğiz. Seni çok seviyorum.`,
+      imza: "19 aydır ve her zaman senin olan sevgilin",
+      aylar: [
+        { tarih: "1. Ay • Haziran 2025", baslik: "Her Şeyin Başladığı Kıvılcım", metin: "13 Mayıs'ta başlayan hikayemizin ilk ayı; heyecanı, uzun sohbetleri ve 'iyi ki' dedirten ilk anlarıyla aklımda." },
+        { tarih: "2. Ay • Temmuz 2025", baslik: "Birbirimize Alıştığımız Günler", metin: "Sesini duymadan günün tamamlanmadığını fark ettiğim, her detayını merakla öğrendiğim zamanlar." },
+        { tarih: "3. Ay • Ağustos 2025", baslik: "İlk Mevsimimiz", metin: "Birlikte güldüğümüz, aramızdaki bağın günden güne sağlamlaştığı yaz günleri." },
+        { tarih: "4. Ay • Eylül 2025", baslik: "Mesafelere Rağmen Yakınlık", metin: "Yan yana olamadığımız anlarda bile tek bir mesajınla günümü güzelleştirmeyi başardın." },
+        { tarih: "5. Ay • Ekim 2025", baslik: "Gülüşünün Huzuru", metin: "En yorgun anımda bile sesini duyduğumda bütün stresimin dağıldığını hissettiğim aylar." },
+        { tarih: "6. Ay • Kasım 2025", baslik: "Yarım Yıllık Yolculuk", metin: "6 ayı geride bırakırken artık sadece sevgilim değil, en yakın sırdaşım olmuştun." },
+        { tarih: "7. Ay • Aralık 2025", baslik: "Kışın İçindeki Sıcaklık", metin: "Dışarısı ne kadar soğuk olursa olsun varlığının içimi ısıttığı Aralık günleri." },
+        { tarih: "8. Ay • Ocak 2026", baslik: "Yeni Yıla Seninle Girmek", metin: "Takvimler değişirken yeni yıl dileğimin en başında yine senin mutluluğun vardı." },
+        { tarih: "9. Ay • Şubat 2026", baslik: "Küçük Detayların Anlamı", metin: "Birlikte dinlediğimiz şarkılar, kurduğumuz hayaller ve bize özel şakalarla büyüyen bağımız." },
+        { tarih: "10. Ay • Mart 2026", baslik: "Çift Hanelere Ulaşırken", metin: "10 ay boyunca her gün yeniden seçtiğim, iyi ki hayatımda dediğin insan." },
+        { tarih: "11. Ay • Nisan 2026", baslik: "Baharın Gelişi", metin: "Birlikte geçireceğimiz güzel günlerin heyecanıyla dolup taştığımız bahar ayları." },
+        { tarih: "12. Ay • Mayıs 2026", baslik: "Tam 1 Yıl!", metin: "13 Mayıs'ın üzerinden geçen koskoca 365 gün; hayatımın en anlamlı birinci yılı." },
+        { tarih: "13. Ay • Haziran 2026", baslik: "İkinci Yılımızın İlk Adımı", metin: "Bir yılı devirdikten sonra birbirimizi çok daha iyi tanıyan iki kalp olarak yolumuza devam ettik." },
+        { tarih: "14. Ay • Temmuz 2026", baslik: "Özlemin Sabrı", metin: "Uzaklığın sadece haritadaki çizgilerden ibaret olduğunu bize kanıtlayan yaz günleri." },
+        { tarih: "15. Ay • Ağustos 2026", baslik: "Birlikte Büyümek", metin: "Zor zamanlarda birbirimize omuz verip her engeli birlikte aştığımızı gördüğüm aylar." },
+        { tarih: "16. Ay • Eylül 2026", baslik: "Sonbahar Esintisi", metin: "Her mevsimin seninle ayrı bir anlam kazandığını bir kez daha hissettiğim zamanlar." },
+        { tarih: "17. Ay • Ekim 2026", baslik: "Bitmeyen Heyecan", metin: "Aradan geçen onca aya rağmen mesajını görünce hala ilk günkü gibi heyecanlanmam." },
+        { tarih: "18. Ay • Kasım 2026", baslik: "Bir Buçuk Yıl", metin: "18 ay boyunca biriktirdiğimiz anılarla geleceğe daha da güvenle baktığımız dönüm noktası." },
+        { tarih: "19. Ay • 13 Aralık 2026", baslik: "Bugün: 19. Yıldızımız", metin: "19. ayımız kutlu olsun sevgilim. Şimdi aşağıdaki kalbi sağa kaydırıp sana bıraktığım son notu aç." }
+      ]
+    };
+
+    // Şehir ve Final Metinlerini Yerleştir
+    document.getElementById("cityLeft").textContent = AYARLAR.sehir1;
+    document.getElementById("cityRight").textContent = AYARLAR.sehir2;
+    document.getElementById("finalTitle").textContent = AYARLAR.finalBaslik;
+    document.getElementById("finalBody").textContent = AYARLAR.finalMektup;
+    document.getElementById("finalSign").textContent = AYARLAR.imza;
+
+    // Canlı Süre Sayacı
+    const startMs = new Date(AYARLAR.baslangicTarihi).getTime();
+    function updateTimer() {
+      const diff = Math.max(0, Date.now() - startMs);
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById("tDays").textContent = days;
+      document.getElementById("tHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("tMins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("tSecs").textContent = String(secs).padStart(2, "0");
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    // Kanvas ve Takımyıldızı Kurulumu
+    const canvas = document.getElementById("skyCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let bgStars = [];
+    let heartStars = [];
+    let particles = [];
+    let activeIndex = 0;
+    let unlockedCount = 1;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Arka plan yıldızları
+      bgStars = Array.from({ length: 95 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.4 + 0.3,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.02 + 0.008
+      }));
+
+      // 19 Ayı Temsil Eden Kalp Takımyıldızı Koordinatları
+      const cx = width / 2;
+      const cy = Math.min(340, height * 0.41);
+      const scale = Math.min(width * 0.022, 9.6);
+
+      heartStars = Array.from({ length: 19 }, (_, i) => {
+        const t = (Math.PI * 2 * i) / 19;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+        return {
+          index: i,
+          x: cx + hx * scale,
+          y: cy - hy * scale
+        };
+      });
+    }
+
+    function spawnBurst(x, y, count = 24, color = "#fbbf24") {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+        const speed = Math.random() * 2.8 + 1.2;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          color
+        });
+      }
+    }
+
+    function selectStar(idx) {
+      activeIndex = (idx + 19) % 19;
+      if (activeIndex + 1 > unlockedCount) {
+        unlockedCount = activeIndex + 1;
+      }
+
+      const item = AYARLAR.aylar[activeIndex];
+      document.getElementById("noteMonth").textContent = item.tarih;
+      document.getElementById("noteTitle").textContent = item.baslik;
+      document.getElementById("noteText").textContent = item.metin;
+      document.getElementById("starCounter").textContent = `${unlockedCount} / 19 Yıldız Aydınlandı`;
+
+      const card = document.getElementById("noteCard");
+      card.classList.remove("highlight");
+      void card.offsetWidth;
+      card.classList.add("highlight");
+
+      const star = heartStars[activeIndex];
+      if (star) spawnBurst(star.x, star.y, 16, "#fda4af");
+    }
+
+    // Kanvas Tıklama/Dokunma Algılama
+    canvas.addEventListener("pointerdown", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+
+      let closest = -1;
+      let minDist = 30;
+      heartStars.forEach((s, idx) => {
+        const d = Math.hypot(s.x - px, s.y - py);
+        if (d < minDist) {
+          minDist = d;
+          closest = idx;
+        }
+      });
+
+      if (closest !== -1) {
+        selectStar(closest);
+      } else {
+        spawnBurst(px, py, 10, "#fde68a");
+      }
+    });
+
+    document.getElementById("nextStarBtn").addEventListener("click", () => {
+      selectStar(activeIndex + 1);
+    });
+    document.getElementById("prevNote").addEventListener("click", () => {
+      selectStar(activeIndex - 1);
+    });
+    document.getElementById("nextNote").addEventListener("click", () => {
+      selectStar(activeIndex + 1);
+    });
+
+    // Mesafeyi Kapat Kaydırıcısı
+    const slider = document.getElementById("distanceSlider");
+    const bridgeHint = document.getElementById("bridgeHint");
+    const finalLetter = document.geacağımız güzel şeyleri hayal et. İyi geceler sevgilim.`,
         imza: "Rüyalarında buluşmak üzere"
       },
       {
